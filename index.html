@@ -1,262 +1,145 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Coming football transfers — a data-driven football transfer prediction model.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f8fa">
+<meta name="description" content="Coming football transfers — automatic player and club transfer research.">
 <title>Coming football transfers</title>
 <style>
 :root{color-scheme:light;--bg:#f7f8fa;--surface:#fff;--ink:#17202b;--muted:#758191;--line:#e7ebef;--soft:#f0f3f5;--green:#28664d;--greenbg:#edf5ef;--amber:#866b32;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input{font:inherit}.wrap{max-width:1120px;margin:auto;padding:26px 26px 52px}
-header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:48px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--ink);color:white;display:grid;place-items:center;font-size:14px;font-weight:800}.brandname{font-size:15px;font-weight:750;letter-spacing:-.03em}.tagline{font-size:11px;color:var(--muted);margin-top:3px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input{font:inherit}.wrap{max-width:1080px;margin:auto;padding:26px 26px 52px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:50px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--ink);color:white;display:grid;place-items:center;font-size:14px;font-weight:800}.brandname{font-size:15px;font-weight:750;letter-spacing:-.03em}.tagline{font-size:11px;color:var(--muted);margin-top:3px}
 nav{display:flex;gap:4px;padding:4px;background:#edf0f2;border-radius:12px}nav button{border:0;background:transparent;color:#667282;padding:9px 14px;border-radius:9px;font-size:12px;font-weight:650;cursor:pointer}nav button.active{background:white;color:var(--ink);box-shadow:0 1px 3px #15202b15}
-.view{display:none}.view.active{display:block}.hero{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:26px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(30px,5vw,43px);line-height:1.08;letter-spacing:-.06em;margin:10px 0}.lead{font-size:14px;line-height:1.65;color:var(--muted);max-width:630px;margin:0}.pill{border:1px solid var(--line);border-radius:99px;background:white;padding:9px 12px;color:#667282;font-size:11px;white-space:nowrap}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:24px 0 15px}.metric,.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 7px 25px #16253808}.metric{padding:18px 20px}.label{font-size:11px;color:var(--muted);font-weight:650}.value{font-size:29px;font-weight:780;letter-spacing:-.055em;margin-top:12px}.note{font-size:10px;color:#98a2ad;margin-top:4px}
-.columns{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(245px,.9fr);gap:14px;align-items:start}.panel{padding:21px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}h2{font-size:15px;letter-spacing:-.025em;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:5px}
-.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--ink);color:white;font-size:11px;font-weight:720;cursor:pointer}.btn:hover{background:#304254}.btn.secondary{background:var(--soft);color:#445161}.btn.secondary:hover{background:#e5e9ed}
-.method-list{display:grid}.method{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.method:last-child{border:0;padding-bottom:0}.num{flex:0 0 24px;width:24px;height:24px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:10px;font-weight:800;color:#596777}.methodtitle{font-size:11px;font-weight:750}.methodcopy{font-size:10px;line-height:1.55;color:var(--muted);margin-top:4px}
-.baseline{margin-top:15px;padding:15px;border:1px solid #dfece2;background:var(--greenbg);border-radius:13px}.basehead{display:flex;justify-content:space-between;align-items:center;color:#345b48;font-size:11px;font-weight:750}.baseval{font-size:22px;color:var(--green);font-weight:800}.basecopy{color:#64816f;font-size:10px;line-height:1.55;margin-top:5px}
-.empty{border:1px dashed #d9e0e7;border-radius:13px;padding:29px 18px;text-align:center;background:#fbfcfd}.emptyicon{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;margin:0 auto 12px;font-size:18px;color:#647183}.emptytitle{font-size:12px;font-weight:750}.emptytext{max-width:340px;margin:6px auto 15px;color:var(--muted);font-size:11px;line-height:1.6}
-.candidate{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px}.cname{font-size:12px;font-weight:750}.route{font-size:10px;color:var(--muted);margin-top:4px}.cright{text-align:right;flex:0 0 auto}.prob{font-size:17px;font-weight:800}.status{display:inline-block;margin-top:3px;border-radius:99px;background:#f8f3e8;color:var(--amber);padding:4px 7px;font-size:9px;font-weight:750}.remove{display:block;margin:7px 0 0 auto;border:0;background:transparent;color:#8a929c;font-size:10px;text-decoration:underline;cursor:pointer}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}select{width:100%;border:1px solid #dfe5eb;background:white;border-radius:9px;padding:11px 12px;font-size:12px;outline:none;color:var(--ink)}select:focus{border-color:#8aab98;box-shadow:0 0 0 3px #28664d17}textarea:focus{outline:none;border-color:#8aab98;box-shadow:0 0 0 3px #28664d17}.rumour-card{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px}.rumour-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.rumour-headline{font-size:12px;font-weight:750;line-height:1.45}.rumour-meta{font-size:10px;color:var(--muted);line-height:1.55;margin-top:5px}.rumour-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}.rumour-actions a{font-size:10px;color:var(--green);text-decoration:none;font-weight:700}.rumour-actions select{width:auto;min-width:125px;padding:7px 9px;font-size:10px}.copytag{font-size:9px;color:#667282;background:var(--soft);border-radius:99px;padding:5px 8px;white-space:nowrap}.source-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.source-row:last-child{border:0}.source-name{font-size:11px;font-weight:750}.source-detail{font-size:9px;color:var(--muted);margin-top:4px}.source-value{text-align:right;font-size:15px;font-weight:800}.source-value small{display:block;font-size:9px;color:var(--muted);font-weight:500;margin-top:3px}label{display:block;font-size:10px;font-weight:750;color:#536071;margin-bottom:6px}input{width:100%;border:1px solid #dfe5eb;background:white;border-radius:9px;padding:11px 12px;font-size:12px;outline:none}input:focus{border-color:#8aab98;box-shadow:0 0 0 3px #28664d17}.actions{display:flex;gap:8px;margin-top:15px}.notice{font-size:10px;line-height:1.6;color:#76643b;background:#fbf8ef;border:1px solid #eadfbe;border-radius:12px;padding:12px 14px;margin-bottom:15px}.small{font-size:10px;color:#98a2ad;line-height:1.55;margin-top:13px}
-footer{display:flex;justify-content:space-between;gap:15px;margin-top:27px;color:#9aa4af;font-size:10px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 15px;font-size:11px;display:none}
-@media(max-width:740px){.wrap{padding:18px 15px 38px}header{align-items:flex-start;flex-direction:column;margin-bottom:34px}nav{width:100%}nav button{flex:1}.hero{align-items:flex-start;flex-direction:column}.metrics{gap:8px}.metric{padding:14px 12px}.value{font-size:24px}.columns{grid-template-columns:1fr}.panel{padding:17px}.formgrid{grid-template-columns:1fr}footer{flex-direction:column}}
-@media(max-width:390px){.metrics{grid-template-columns:1fr}}
+.view{display:none}.view.active{display:block}.hero{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:25px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(30px,5vw,43px);line-height:1.08;letter-spacing:-.06em;margin:10px 0}.lead{font-size:14px;line-height:1.65;color:var(--muted);max-width:650px;margin:0}.pill{border:1px solid var(--line);border-radius:99px;background:white;padding:9px 12px;color:#667282;font-size:11px;white-space:nowrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 7px 25px #16253808}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}h2{font-size:15px;letter-spacing:-.025em;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:5px}.muted{color:var(--muted)}
+.searchbox{max-width:800px}.type-toggle{display:flex;gap:5px;padding:4px;border-radius:11px;background:var(--soft);width:max-content;margin:17px 0 15px}.type-toggle button{border:0;background:transparent;color:#677484;padding:9px 17px;border-radius:8px;font-size:11px;font-weight:750;cursor:pointer}.type-toggle button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px #15202b15}
+.searchrow{display:flex;gap:9px}.searchrow input{flex:1;min-width:0}.input,select{width:100%;border:1px solid #dfe5eb;background:white;border-radius:9px;padding:12px 13px;font-size:12px;outline:none;color:var(--ink)}.input:focus,select:focus{border-color:#8aab98;box-shadow:0 0 0 3px #28664d17}
+.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--ink);color:white;font-size:11px;font-weight:720;cursor:pointer;white-space:nowrap}.btn:hover{background:#304254}.btn.secondary{background:var(--soft);color:#445161}.btn.secondary:hover{background:#e5e9ed}.btn:disabled{opacity:.5;cursor:not-allowed}
+.tip{font-size:10px;color:#98a2ad;line-height:1.6;margin-top:11px}.notice{font-size:10px;line-height:1.6;color:#76643b;background:#fbf8ef;border:1px solid #eadfbe;border-radius:12px;padding:12px 14px;margin-top:15px}
+.connection{max-width:800px;margin-top:14px}.connection summary{font-size:11px;font-weight:750;cursor:pointer;color:#526070}.connectionbody{margin-top:14px}.connectionbody label{font-size:10px;font-weight:750;color:#536071;display:block;margin-bottom:6px}.connectrow{display:flex;gap:8px}.status{font-size:10px;line-height:1.6;margin-top:9px;color:var(--muted)}.good{color:var(--green)}.bad{color:#9a6437}
+.results{max-width:800px;margin-top:14px}.result-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}.result-item:last-child{border-bottom:0}.result-item:hover .result-name{color:var(--green)}.result-name{font-size:12px;font-weight:750}.result-meta{font-size:10px;color:var(--muted);margin-top:4px}.result-arrow{color:#8e99a5;font-size:14px}.empty{border:1px dashed #d9e0e7;border-radius:13px;padding:27px 18px;text-align:center;background:#fbfcfd;color:var(--muted);font-size:11px;line-height:1.6}.details{max-width:900px;margin-top:14px}.profile-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.profile-title{font-size:22px;font-weight:800;letter-spacing:-.04em}.profile-meta{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}.prediction{border:1px solid #eadfbe;background:#fbf8ef;border-radius:12px;padding:13px 15px;min-width:185px}.prediction strong{font-size:11px;color:#806a3d}.prediction div{font-size:10px;color:#8e7950;line-height:1.5;margin-top:4px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.data-list{margin-top:12px}.data-row{padding:10px 0;border-bottom:1px solid var(--line);font-size:11px;line-height:1.55}.data-row:last-child{border-bottom:0}.data-row strong{font-size:11px}.data-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.news-link{color:var(--green);text-decoration:none;font-size:11px;font-weight:700}.article{padding:11px 0;border-bottom:1px solid var(--line)}.article:last-child{border-bottom:0}.article-title{font-size:11px;font-weight:700;line-height:1.45}.article-meta{font-size:9px;color:var(--muted);margin-top:4px}.article-note{font-size:9px;color:#8d784e;margin-top:4px}
+.method{display:flex;gap:11px;padding:14px 0;border-bottom:1px solid var(--line)}.method:last-child{border:0}.num{flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:10px;font-weight:800;color:#596777}.methodtitle{font-size:11px;font-weight:750}.methodcopy{font-size:10px;line-height:1.6;color:var(--muted);margin-top:4px}
+footer{display:flex;justify-content:space-between;gap:15px;margin-top:28px;color:#9aa4af;font-size:10px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 15px;font-size:11px;display:none}
+@media(max-width:740px){.wrap{padding:18px 15px 38px}header{align-items:flex-start;flex-direction:column;margin-bottom:35px}nav{width:100%}nav button{flex:1}.hero{align-items:flex-start;flex-direction:column}.panel{padding:17px}.searchrow,.connectrow{flex-direction:column}.searchrow .btn,.connectrow .btn{width:100%}.detail-grid{grid-template-columns:1fr}.profile-head{flex-direction:column}.prediction{width:100%}footer{flex-direction:column}}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-  <div class="brand"><div class="logo">CT</div><div><div class="brandname">Coming football transfers</div><div class="tagline">An evidence-led transfer model</div></div></div>
-  <nav aria-label="Main navigation">
-    <button class="active" data-view="overview">Overview</button>
-    <button data-view="candidates">Candidates</button>
-    <button data-view="rumours">Rumours</button>
-    <button data-view="feasibility">Feasibility</button>
-    <button data-view="methodology">Methodology</button>
-  </nav>
-</header>
+<body><div class="wrap">
+<header><div class="brand"><div class="logo">CT</div><div><div class="brandname">Coming football transfers</div><div class="tagline">An evidence-led transfer model</div></div></div><nav><button class="active" data-view="search">Search</button><button data-view="methodology">Methodology</button></nav></header>
 <main>
-<section id="overview" class="view active">
-  <div class="hero"><div><div class="eyebrow">Transfer intelligence</div><h1>January 2027 window</h1><p class="lead">A data-first approach to predicting which transfers could actually happen. Evidence matters more than the number of articles repeating a rumour.</p></div><div class="pill">Model setup in progress</div></div>
-  <div class="metrics">
-    <div class="metric"><div class="label">Player targets</div><div class="value" id="targetCount">0</div><div class="note">Added to your shortlist</div></div>
-    <div class="metric"><div class="label">Starting probability</div><div class="value">2%</div><div class="note">Historical baseline assumption</div></div>
-    <div class="metric"><div class="label">Planned simulations</div><div class="value">10,000</div><div class="note">Simulation engine to be built</div></div>
-  </div>
-  <div class="columns">
-    <section class="panel"><div class="panelhead"><div><h2>Transfer shortlist</h2><div class="sub">Your player–club combinations</div></div><button class="btn" id="addTarget">+ Add target</button></div><div id="overviewList"></div></section>
-    <aside class="panel"><h2>Model framework</h2><div class="sub">The four layers in your idea</div><div class="method-list">
-      <div class="method"><div class="num">01</div><div><div class="methodtitle">Historical baseline</div><div class="methodcopy">Comparable player profiles start at 2%.</div></div></div>
-      <div class="method"><div class="num">02</div><div><div class="methodtitle">Rumour quality</div><div class="methodcopy">Trace reports to the first source and check its past accuracy.</div></div></div>
-      <div class="method"><div class="num">03</div><div><div class="methodtitle">Deal feasibility</div><div class="methodcopy">Assess whether the deal makes sporting and financial sense.</div></div></div>
-      <div class="method"><div class="num">04</div><div><div class="methodtitle">10,000 simulations</div><div class="methodcopy">Simulate the whole window, including deals that affect one another.</div></div></div>
-    </div><div class="baseline"><div class="basehead"><span>Historical starting point</span><span class="baseval">2%</span></div><div class="basecopy">This is the initial assumption, not a finished prediction. Evidence will adjust it later.</div></div></aside>
-  </div>
-</section>
-<section id="candidates" class="view">
-  <div class="hero"><div><div class="eyebrow">Your dataset</div><h1>Transfer candidates</h1><p class="lead">Add a player and a possible destination. Each new combination receives the 2% historical starting point.</p></div><div class="pill">Manual data entry</div></div>
-  <section class="panel" style="max-width:850px;margin-bottom:14px"><div class="panelhead"><div><h2>Add a transfer candidate</h2><div class="sub">The first working feature of your app</div></div></div>
-    <div class="notice"><strong>Important:</strong> 2% is only the starting assumption. This version does not yet verify rumours, calculate feasibility or run simulations.</div>
-    <form id="candidateForm"><div class="formgrid">
-      <div><label for="player">Player name *</label><input id="player" name="player" placeholder="e.g. Player name" maxlength="70" required></div>
-      <div><label for="club">Current club *</label><input id="club" name="club" placeholder="e.g. Current club" maxlength="70" required></div>
-      <div><label for="destination">Potential destination</label><input id="destination" name="destination" placeholder="e.g. Interested club" maxlength="70"></div>
-      <div><label for="position">Position (optional)</label><input id="position" name="position" placeholder="e.g. Centre-back" maxlength="40"></div>
-    </div><div class="actions"><button class="btn" type="submit">Save candidate</button><button class="btn secondary" type="reset">Clear form</button></div></form>
-    <div class="small">For now, your shortlist is saved in this browser on this device. It will not automatically sync between your computer and iPhone yet.</div>
+<section id="search" class="view active">
+  <div class="hero"><div><div class="eyebrow">Transfer intelligence</div><h1>Find a player or club</h1><p class="lead">Search for a footballer to explore his club, transfer history and related reports, or search for a club to inspect its squad and transfer news.</p></div><div class="pill">Automatic data lookup</div></div>
+  <section class="panel searchbox">
+    <h2>Search the transfer market</h2><div class="sub">Choose what you want to look up.</div>
+    <div class="type-toggle"><button class="active" data-type="player">Player</button><button data-type="club">Club</button></div>
+    <form id="searchForm"><div class="searchrow"><input class="input" id="query" placeholder="Enter at least 4 letters of a player name" autocomplete="off" maxlength="70" required><button class="btn" type="submit" id="searchButton">Search</button></div></form>
+    <div class="tip" id="searchTip">Player search requires at least 4 characters. Search results come from API-Football.</div>
+    <div class="notice">The automatic data service has been prepared, but it is not connected yet. Complete the one-time setup below before searches can return live data.</div>
   </section>
-  <section class="panel" style="max-width:850px"><div class="panelhead"><div><h2>Saved candidates</h2><div class="sub">Every candidate starts at 2%.</div></div><button class="btn secondary" id="clearAll">Clear all</button></div><div id="candidateList"></div></section>
-</section>
-
-<section id="rumours" class="view">
-  <div class="hero"><div><div class="eyebrow">Evidence tracking</div><h1>Rumour register</h1><p class="lead">Record the first report of a transfer story. Articles repeating that same story are tracked as copies, not as extra evidence.</p></div><div class="pill">One original story = one evidence item</div></div>
-  <div class="metrics">
-    <div class="metric"><div class="label">Original stories</div><div class="value" id="originalCount">0</div><div class="note">Unique reports recorded</div></div>
-    <div class="metric"><div class="label">Copied articles</div><div class="value" id="copyCount">0</div><div class="note">Extra coverage, not extra evidence</div></div>
-    <div class="metric"><div class="label">Sources tracked</div><div class="value" id="sourceCount">0</div><div class="note">Original publishers</div></div>
-  </div>
-  <section class="panel" style="max-width:900px;margin-bottom:14px">
-    <div class="panelhead"><div><h2>Add an original report</h2><div class="sub">Enter the earliest report you can identify, not every article repeating it.</div></div></div>
-    <div class="notice"><strong>Example:</strong> if Marca publishes a story and 14 other outlets repeat it, add one original report and enter 14 as the number of copies. That remains one rumour signal.</div>
-    <form id="rumourForm">
-      <div class="formgrid">
-        <div><label for="rumourCandidate">Transfer candidate *</label><select id="rumourCandidate" required><option value="">Add a candidate first</option></select></div>
-        <div><label for="rumourSource">Original publisher / source *</label><input id="rumourSource" maxlength="80" placeholder="e.g. Marca" required></div>
-        <div><label for="rumourHeadline">Original report headline *</label><input id="rumourHeadline" maxlength="180" placeholder="Short description of the report" required></div>
-        <div><label for="rumourJournalist">Journalist (optional)</label><input id="rumourJournalist" maxlength="80" placeholder="Reporter name"></div>
-        <div><label for="rumourUrl">Link to the original report *</label><input id="rumourUrl" type="url" maxlength="500" placeholder="https://..." required></div>
-        <div><label for="rumourDate">Publication date *</label><input id="rumourDate" type="date" required></div>
-        <div><label for="rumourCopies">Other outlets repeating the same story</label><input id="rumourCopies" type="number" min="0" max="500" step="1" value="0"></div>
-      </div>
-      <div class="actions"><button class="btn" id="saveRumour" type="submit">Save original report</button><button class="btn secondary" type="reset">Clear form</button></div>
-    </form>
-    <div class="small">Reports are stored in this browser on this device. Exact duplicate links are blocked. For rewritten or syndicated copies with different links, group them under the same original report using the copies field.</div>
-  </section>
-  <div class="columns">
-    <section class="panel"><div class="panelhead"><div><h2>Recorded original reports</h2><div class="sub">Only original stories count as separate evidence.</div></div></div><div id="rumourList"></div></section>
-    <section class="panel"><h2>Source track record</h2><div class="sub">Based on resolved original reports only.</div><div id="sourceStats" style="margin-top:14px"></div><div class="small">Observed accuracy = reports marked correct ÷ reports marked correct or incorrect. Pending reports are excluded. Small samples are not reliable proof of a source's true accuracy.</div></section>
-  </div>
-</section>
-
-
-<section id="feasibility" class="view">
-  <div class="hero"><div><div class="eyebrow">Deal analysis</div><h1>Deal feasibility</h1><p class="lead">Check whether a transfer could realistically happen. Record what the evidence supports, what works against the deal and what is still unknown.</p></div><div class="pill">Evidence before probability</div></div>
-  <section class="panel" style="max-width:900px;margin-bottom:14px">
-    <div class="panelhead"><div><h2>Assess a transfer</h2><div class="sub">Choose a candidate and record the evidence for five practical questions.</div></div></div>
-    <div class="notice"><strong>Important:</strong> this assessment is not a transfer probability. The model will not convert these answers into a percentage until we have tested and calibrated the rules against historical transfers.</div>
-    <div style="margin-bottom:15px"><label for="feasCandidate">Transfer candidate</label><select id="feasCandidate"><option value="">Add a candidate first</option></select></div>
-    <div class="formgrid">
-      <div><label for="fNeed">1. Does the buying club have a real sporting need?</label><select id="fNeed"><option value="unknown">Unknown / not checked</option><option value="supports">Evidence supports the deal</option><option value="against">Evidence works against the deal</option></select></div>
-      <div><label for="fBudget">2. Can the buying club afford the fee and wages?</label><select id="fBudget"><option value="unknown">Unknown / not checked</option><option value="supports">Evidence supports the deal</option><option value="against">Evidence works against the deal</option></select></div>
-      <div><label for="fPlayer">3. Does the player appear willing to join?</label><select id="fPlayer"><option value="unknown">Unknown / not checked</option><option value="supports">Evidence supports the deal</option><option value="against">Evidence works against the deal</option></select></div>
-      <div><label for="fSeller">4. Is the current club open to selling or loaning?</label><select id="fSeller"><option value="unknown">Unknown / not checked</option><option value="supports">Evidence supports the deal</option><option value="against">Evidence works against the deal</option></select></div>
-      <div><label for="fContract">5. Does the contract situation make a deal realistic?</label><select id="fContract"><option value="unknown">Unknown / not checked</option><option value="supports">Evidence supports the deal</option><option value="against">Evidence works against the deal</option></select></div>
-      <div><label for="feasSource">Link to the evidence (optional)</label><input id="feasSource" type="url" maxlength="500" placeholder="https://..."></div>
+  <details class="panel connection" id="connectionPanel">
+    <summary>One-time setup · Connect the automatic data service</summary>
+    <div class="connectionbody">
+      <label for="apiUrl">Cloudflare Worker URL</label>
+      <div class="connectrow"><input id="apiUrl" class="input" type="url" placeholder="https://coming-football-transfers-api.yourname.workers.dev"><button class="btn" id="saveApiUrl" type="button">Save and test</button></div>
+      <div class="status" id="connectionStatus">Your API key is stored privately in Cloudflare, not in this website or GitHub.</div>
     </div>
-    <div style="margin-top:13px"><label for="feasNotes">Notes / why you chose these answers</label><textarea id="feasNotes" rows="3" maxlength="1200" placeholder="Record the relevant facts. Keep opinion separate from confirmed information." style="width:100%;border:1px solid #dfe5eb;background:white;border-radius:9px;padding:11px 12px;font:inherit;font-size:12px;resize:vertical"></textarea></div>
-    <div class="actions"><button class="btn" id="saveFeasibility" type="button">Save assessment</button><button class="btn secondary" id="resetFeasibility" type="button">Reset fields</button></div>
-    <div class="small">Unknown is a valid answer. Do not mark something positive or negative unless you have evidence supporting that judgement.</div>
-  </section>
-  <section class="panel" style="max-width:900px"><div class="panelhead"><div><h2>Assessment summary</h2><div class="sub">A transparent count of signals — not a probability.</div></div></div><div id="feasibilitySummary"></div></section>
+  </details>
+  <section class="results panel" id="resultsPanel" hidden><div class="panelhead"><div><h2 id="resultsTitle">Search results</h2><div class="sub" id="resultsSubtitle"></div></div></div><div id="resultsList"></div></section>
+  <section class="details" id="detailsPanel" hidden></section>
 </section>
-
 <section id="methodology" class="view">
-  <div class="hero"><div><div class="eyebrow">How it works</div><h1>Methodology</h1><p class="lead">The model should judge whether a transfer is likely to happen, not simply how often it is mentioned.</p></div></div>
-  <section class="panel" style="max-width:850px"><div class="method-list">
-    <div class="method"><div class="num">01</div><div><div class="methodtitle">Historical baseline — 2%</div><div class="methodcopy">Comparable players rarely move in January, so each eligible player–club combination starts with this baseline. We will later define comparable profiles using historical transfer data.</div></div></div>
-    <div class="method"><div class="num">02</div><div><div class="methodtitle">Original rumour and source reliability</div><div class="methodcopy">Reports copying the same original story count as one information event. Sources will be scored on their historical reporting accuracy, not their popularity.</div></div></div>
-    <div class="method"><div class="num">03</div><div><div class="methodtitle">Deal feasibility</div><div class="methodcopy">Assess contract situation, squad need, player role, likely fee and wage affordability. Missing information must remain unknown rather than being treated as fact.</div></div></div>
-    <div class="method"><div class="num">04</div><div><div class="methodtitle">10,000 transfer-window simulations</div><div class="methodcopy">The simulation must account for dependencies: one signing can remove a club’s need for another player, while a departure can create a new need. We will test it against previous windows.</div></div></div>
-  </div></section>
+  <div class="hero"><div><div class="eyebrow">The model</div><h1>Methodology</h1><p class="lead">The objective is to predict which moves can happen, not to count how often a rumour is repeated.</p></div></div>
+  <section class="panel" style="max-width:850px">
+    <div class="method"><div class="num">01</div><div><div class="methodtitle">Historical baseline</div><div class="methodcopy">Comparable player profiles provide the starting probability. The proposed 2% baseline must be checked against historical January windows before it is treated as a calibrated rate.</div></div></div>
+    <div class="method"><div class="num">02</div><div><div class="methodtitle">Original reports and source reliability</div><div class="methodcopy">News reports are collected automatically. Similar headlines can be grouped, but a similarity match is only a clue: the model must not pretend it has proved who copied whom. Source accuracy needs a growing record of resolved rumours.</div></div></div>
+    <div class="method"><div class="num">03</div><div><div class="methodtitle">Deal feasibility</div><div class="methodcopy">The model assesses sporting need, player willingness, seller willingness, contract position and financial affordability. Data that is unavailable remains unknown; wages and club budgets are often not public.</div></div></div>
+    <div class="method"><div class="num">04</div><div><div class="methodtitle">10,000 complete-window simulations</div><div class="methodcopy">Simulations must account for connected deals: one signing can remove another need, and one departure can create a vacancy. The results need back-testing on previous windows before we show them as reliable probabilities.</div></div></div>
+    <div class="notice">The current build can provide player, club, squad, completed-transfer and news lookups after the data service is connected. Calibrated predictions are a later stage, not a feature already running.</div>
+  </section>
 </section>
-</main>
-<footer><span>Coming football transfers · Prototype 0.1</span><span>Evidence first. Rumours second.</span></footer>
+</main><footer><span>Coming football transfers · Automatic lookup prototype</span><span>Evidence first. Rumours second.</span></footer>
 </div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
 "use strict";
-var candidateKey="coming-football-transfers-candidates-v1";
-var rumourKey="coming-football-transfers-rumours-v1";
-var items=[],rumours=[];
-try{items=JSON.parse(localStorage.getItem(candidateKey)||"[]");if(!Array.isArray(items))items=[];}catch(e){items=[];}
-try{rumours=JSON.parse(localStorage.getItem(rumourKey)||"[]");if(!Array.isArray(rumours))rumours=[];}catch(e){rumours=[];}
+var apiBase=localStorage.getItem("cft-api-base-url")||"",searchType="player";
 function el(id){return document.getElementById(id);}
-function makeId(prefix){return prefix+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);}
 function escapeHtml(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function saveCandidates(){try{localStorage.setItem(candidateKey,JSON.stringify(items));}catch(e){toast("Could not save candidates in this browser.");}}
-function saveRumours(){try{localStorage.setItem(rumourKey,JSON.stringify(rumours));}catch(e){toast("Could not save reports in this browser.");}}
-function toast(msg){var t=el("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(function(){t.style.display="none";},2500);}
+function toast(msg){var t=el("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(function(){t.style.display="none";},2600);}
 function switchView(id){document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id===id);});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===id);});window.scrollTo({top:0,behavior:"smooth"});}
-function getCandidate(id){return items.find(function(x){return x.id===id;});}
-function listHtml(){
- if(!items.length)return '<div class="empty"><div class="emptyicon">＋</div><div class="emptytitle">No transfer candidates yet</div><div class="emptytext">Add a player and a possible destination to start building your dataset.</div><button class="btn secondary" data-goto="candidates">Add first candidate</button></div>';
- return items.map(function(x){var dest=x.destination?escapeHtml(x.destination):"Destination not set";var pos=x.position?" · "+escapeHtml(x.position):"";var related=rumours.filter(function(r){return r.candidateId===x.id;}).length;var f=x.feasibility;var ftag=f?'<div class="route">'+Object.values(f.factors||{}).filter(function(v){return v==="supports";}).length+' supportive · '+Object.values(f.factors||{}).filter(function(v){return v==="against";}).length+' concerns · '+Object.values(f.factors||{}).filter(function(v){return v==="unknown";}).length+' unknown</div>':"";return '<div class="candidate"><div><div class="cname">'+escapeHtml(x.player)+'</div><div class="route">'+escapeHtml(x.club)+' → '+dest+pos+(related?' · '+related+' original report'+(related===1?'':'s'):'')+'</div>'+ftag+'</div><div class="cright"><div class="prob">2%</div><span class="status">Starting point</span><button class="remove" data-remove-candidate="'+escapeHtml(x.id)+'">Remove</button></div></div>';}).join("");
-}
-function renderSourceStats(){
- var stats={};
- rumours.forEach(function(r){var name=(r.source||"Unknown source").trim();var key=name.toLowerCase();if(!stats[key])stats[key]={name:name,total:0,correct:0,incorrect:0};var s=stats[key];if(r.verdict==="correct")s.correct++;if(r.verdict==="incorrect")s.incorrect++;});
- var list=Object.keys(stats).map(function(k){var s=stats[k];s.resolved=s.correct+s.incorrect;s.accuracy=s.resolved?(s.correct/s.resolved*100):null;return s;}).sort(function(a,b){return (b.resolved-a.resolved)||a.name.localeCompare(b.name);});
- if(!list.length){el("sourceStats").innerHTML='<div class="empty"><div class="emptytext">No sources have been recorded yet.</div></div>';return;}
- el("sourceStats").innerHTML=list.map(function(s){var score=s.accuracy===null?"—":Math.round(s.accuracy)+"%";var desc=s.resolved?s.correct+" correct · "+s.incorrect+" incorrect · "+s.resolved+" decided":"No resolved reports yet";var caution=s.resolved&&s.resolved<20?"Limited sample":(s.resolved>=20?"Based on "+s.resolved+" reports":"Pending reports only");return '<div class="source-row"><div><div class="source-name">'+escapeHtml(s.name)+'</div><div class="source-detail">'+desc+'<br>'+caution+'</div></div><div class="source-value">'+score+'<small>observed accuracy</small></div></div>';}).join("");
-}
-function renderRumourSelect(){
- var select=el("rumourCandidate");var current=select.value;
- if(!items.length){select.innerHTML='<option value="">Add a candidate first</option>';select.disabled=true;el("saveRumour").disabled=true;el("saveRumour").style.opacity=".45";return;}
- select.disabled=false;el("saveRumour").disabled=false;el("saveRumour").style.opacity="1";
- select.innerHTML='<option value="">Choose a transfer candidate</option>'+items.map(function(x){return '<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.player+' — '+x.club+' → '+(x.destination||'destination not set'))+'</option>';}).join("");
- if(items.some(function(x){return x.id===current;}))select.value=current;
-}
-function renderRumours(){
- el("originalCount").textContent=String(rumours.length);
- el("copyCount").textContent=String(rumours.reduce(function(total,r){return total+(Number(r.copies)||0);},0));
- var sources={};rumours.forEach(function(r){sources[(r.source||"").trim().toLowerCase()]=true;});
- el("sourceCount").textContent=String(Object.keys(sources).length);
- if(!rumours.length){el("rumourList").innerHTML='<div class="empty"><div class="emptyicon">◎</div><div class="emptytitle">No original reports yet</div><div class="emptytext">Once you add the first report, it will appear here with its source and copy count.</div></div>';}
- else{
-  el("rumourList").innerHTML=rumours.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");}).map(function(r){
-   var candidate=getCandidate(r.candidateId);var linked=candidate?candidate.player+" — "+candidate.club+" → "+(candidate.destination||"destination not set"):"Candidate removed";
-   var date=r.date?new Date(r.date+"T12:00:00").toLocaleDateString("en-GB"):"Date unknown";
-   var repeats=Number(r.copies)||0;
-   var options='<option value="pending"'+(r.verdict==="pending"?' selected':'')+'>Pending</option><option value="correct"'+(r.verdict==="correct"?' selected':'')+'>Correct</option><option value="incorrect"'+(r.verdict==="incorrect"?' selected':'')+'>Incorrect</option>';
-   return '<div class="rumour-card"><div class="rumour-top"><div><div class="rumour-headline">'+escapeHtml(r.headline)+'</div><div class="rumour-meta">'+escapeHtml(linked)+'<br>Original source: <strong>'+escapeHtml(r.source)+'</strong>'+(r.journalist?' · '+escapeHtml(r.journalist):'')+' · '+escapeHtml(date)+'</div></div><span class="copytag">'+(repeats+1)+' article'+(repeats===0?'':'s')+' total</span></div><div class="rumour-actions"><a href="'+escapeHtml(r.url)+'" target="_blank" rel="noopener noreferrer">Open original report ↗</a><label style="display:flex;align-items:center;gap:7px;margin:0">Outcome <select data-verdict="'+escapeHtml(r.id)+'">'+options+'</select></label></div></div>';
-  }).join("");
- }
- renderSourceStats();
-}
-var factorIds=["fNeed","fBudget","fPlayer","fSeller","fContract"];
-var factorNames=["Sporting need","Financial affordability","Player willingness","Selling club willingness","Contract situation"];
-function renderFeasibilitySelect(){
- var select=el("feasCandidate");var current=select.value;
- if(!items.length){select.innerHTML='<option value="">Add a candidate first</option>';select.disabled=true;el("saveFeasibility").disabled=true;el("saveFeasibility").style.opacity=".45";return;}
- select.disabled=false;el("saveFeasibility").disabled=false;el("saveFeasibility").style.opacity="1";
- select.innerHTML='<option value="">Choose a transfer candidate</option>'+items.map(function(x){return '<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.player+' — '+x.club+' → '+(x.destination||'destination not set'))+'</option>';}).join("");
- if(items.some(function(x){return x.id===current;}))select.value=current;
-}
-function loadFeasibility(){
- var x=getCandidate(el("feasCandidate").value);var f=x&&x.feasibility?x.feasibility:null;
- factorIds.forEach(function(id){el(id).value=f&&f.factors&&f.factors[id]?f.factors[id]:"unknown";});
- el("feasSource").value=f&&f.source?f.source:"";el("feasNotes").value=f&&f.notes?f.notes:"";
- renderFeasibilitySummary();
-}
-function renderFeasibilitySummary(){
- var id=el("feasCandidate").value;var x=getCandidate(id);
- if(!x){el("feasibilitySummary").innerHTML='<div class="empty"><div class="emptytext">Choose a candidate to see its feasibility assessment.</div></div>';return;}
- var f=x.feasibility;
- if(!f){el("feasibilitySummary").innerHTML='<div class="empty"><div class="emptytitle">No assessment saved yet</div><div class="emptytext">Record the five indicators above and save your assessment. Unknown answers are kept separate from positive and negative evidence.</div></div>';return;}
- var vals=f.factors||{};var yes=factorIds.filter(function(k){return vals[k]==="supports";}).length;var no=factorIds.filter(function(k){return vals[k]==="against";}).length;var unknown=factorIds.length-yes-no;
- var date=f.updatedAt?new Date(f.updatedAt).toLocaleString("en-GB"):"";
- var rows=factorIds.map(function(k,i){var v=vals[k]||"unknown";var label=v==="supports"?"Supports the deal":(v==="against"?"Works against the deal":"Unknown / not checked");return '<div class="source-row"><div><div class="source-name">'+factorNames[i]+'</div></div><div class="source-detail" style="text-align:right">'+label+'</div></div>';}).join("");
- var source=f.source?'<p class="small">Evidence link: <a href="'+escapeHtml(f.source)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(f.source)+'</a></p>':"";
- var notes=f.notes?'<p class="small">Notes: '+escapeHtml(f.notes)+'</p>':"";
- el("feasibilitySummary").innerHTML='<div class="metrics" style="margin-top:0"><div class="metric"><div class="label">Supportive signals</div><div class="value">'+yes+'</div></div><div class="metric"><div class="label">Concerns</div><div class="value">'+no+'</div></div><div class="metric"><div class="label">Unknown</div><div class="value">'+unknown+'</div></div></div>'+rows+source+notes+'<div class="small">Last saved: '+escapeHtml(date)+'. This is a count of recorded evidence, not a transfer probability.</div>';
-}
-function render(){
- el("targetCount").textContent=String(items.length);
- el("overviewList").innerHTML=listHtml();el("candidateList").innerHTML=listHtml();
- renderRumourSelect();renderRumours();renderFeasibilitySelect();renderFeasibilitySummary();
-}
-function normalizeUrl(value){try{var u=new URL(value);u.hash="";Array.from(u.searchParams.keys()).forEach(function(k){if(/^utm_/i.test(k)||/^(fbclid|gclid|mc_cid|mc_eid)$/i.test(k))u.searchParams.delete(k);});u.hostname=u.hostname.toLowerCase();u.pathname=u.pathname.replace(/\/+$/,"");return u.toString();}catch(e){return value.trim();}}
+function baseUrl(){return apiBase.replace(/\/+$/,"");}
+function setStatus(message,klass){el("connectionStatus").className="status "+(klass||"");el("connectionStatus").textContent=message;}
+function setLoading(btn,on,label){btn.disabled=on;btn.textContent=on?"Loading…":label;}
+async function getJson(path){var response=await fetch(baseUrl()+path);var data=await response.json();if(!response.ok)throw new Error(data.error||("HTTP "+response.status));return data;}
+function teamName(stat){return stat&&stat.team&&stat.team.name?stat.team.name:"Current club not listed";}
+function showEmpty(panel,title,copy){panel.hidden=false;el("resultsList").innerHTML='<div class="empty"><strong>'+escapeHtml(title)+'</strong><br>'+escapeHtml(copy)+'</div>';}
+function chooseType(type){searchType=type;document.querySelectorAll("[data-type]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-type")===type);});el("query").value="";el("query").placeholder=type==="player"?"Enter at least 4 letters of a player name":"Enter a club name";el("searchTip").textContent=type==="player"?"Player search requires at least 4 characters.":"Club search requires at least 2 characters.";el("resultsPanel").hidden=true;el("detailsPanel").hidden=true;}
 document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){switchView(b.getAttribute("data-view"));});});
-document.addEventListener("click",function(e){
- var r=e.target.closest("[data-remove-candidate]");
- if(r){var id=r.getAttribute("data-remove-candidate");if(rumours.some(function(x){return x.candidateId===id;})){toast("Remove this candidate's reports before removing the candidate.");return;}items=items.filter(function(x){return x.id!==id;});saveCandidates();render();toast("Candidate removed.");}
- var g=e.target.closest("[data-goto]");if(g)switchView(g.getAttribute("data-goto"));
+document.querySelectorAll("[data-type]").forEach(function(b){b.addEventListener("click",function(){chooseType(b.getAttribute("data-type"));});});
+el("apiUrl").value=apiBase;
+el("saveApiUrl").addEventListener("click",async function(){
+ var value=el("apiUrl").value.trim().replace(/\/+$/,"");
+ if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(value)){setStatus("Enter the full HTTPS address of your deployed Cloudflare Worker.", "bad");return;}
+ apiBase=value;localStorage.setItem("cft-api-base-url",apiBase);setLoading(el("saveApiUrl"),true,"Save and test");
+ try{var data=await getJson("/api/health");setStatus("Connected. API key "+(data.apiKeyConfigured?"is configured":"is still missing")+". Database "+(data.databaseConfigured?"is connected":"is not connected")+".",data.apiKeyConfigured?"good":"bad");toast("Data service reached successfully.");}
+ catch(e){setStatus("Could not reach the data service: "+e.message,"bad");}
+ finally{setLoading(el("saveApiUrl"),false,"Save and test");}
 });
-document.addEventListener("change",function(e){
- var s=e.target.closest("[data-verdict]");if(s){var report=rumours.find(function(x){return x.id===s.getAttribute("data-verdict");});if(report){report.verdict=s.value;saveRumours();renderRumours();toast("Report outcome updated.");}}
+el("searchForm").addEventListener("submit",async function(e){
+ e.preventDefault();var q=el("query").value.trim();
+ if(!apiBase){el("connectionPanel").open=true;setStatus("Connect your Cloudflare Worker URL first.","bad");toast("Connect the automatic data service first.");return;}
+ if(q.length<(searchType==="player"?4:2)){toast(searchType==="player"?"Enter at least 4 characters.":"Enter at least 2 characters.");return;}
+ el("detailsPanel").hidden=true;el("resultsPanel").hidden=false;el("resultsTitle").textContent=searchType==="player"?"Players":"Clubs";el("resultsSubtitle").textContent="Searching for “"+q+"”…";el("resultsList").innerHTML='<div class="empty">Looking up live football data…</div>';setLoading(el("searchButton"),true,"Search");
+ try{
+  var data=await getJson("/api/search?type="+searchType+"&q="+encodeURIComponent(q));
+  var rows=data.results||[];el("resultsSubtitle").textContent=rows.length+" result"+(rows.length===1?"":"s")+" found. Select one to inspect it.";
+  if(!rows.length){el("resultsList").innerHTML='<div class="empty">No results found. Try another spelling.</div>';return;}
+  el("resultsList").innerHTML=rows.map(function(row){
+   var obj=searchType==="player"?(row.player||row):(row.team||row);
+   var id=obj.id;var name=obj.name||"Unknown";var meta=searchType==="player"?[obj.age?obj.age+" years":"",obj.nationality||"",obj.position||""].filter(Boolean).join(" · "):[row.country||"",row.code||""].filter(Boolean).join(" · ");
+   return '<div class="result-item" data-open-id="'+escapeHtml(id)+'"><div><div class="result-name">'+escapeHtml(name)+'</div><div class="result-meta">'+escapeHtml(meta||"Select to view details")+'</div></div><div class="result-arrow">›</div></div>';
+  }).join("");
+  el("resultsList").querySelectorAll("[data-open-id]").forEach(function(item){item.addEventListener("click",function(){openDetails(Number(item.getAttribute("data-open-id")));});});
+ }catch(err){showEmpty(el("resultsPanel"),"Search could not be completed",err.message);}
+ finally{setLoading(el("searchButton"),false,"Search");}
 });
-el("addTarget").addEventListener("click",function(){switchView("candidates");});
-el("candidateForm").addEventListener("submit",function(e){e.preventDefault();var player=el("player").value.trim(),club=el("club").value.trim();if(!player||!club)return;items.unshift({id:makeId("candidate"),player:player,club:club,destination:el("destination").value.trim(),position:el("position").value.trim(),startingProbability:2,addedAt:new Date().toISOString()});saveCandidates();render();e.currentTarget.reset();toast("Candidate saved with a 2% starting point.");});
-el("clearAll").addEventListener("click",function(){if(!items.length){toast("There are no candidates to clear.");return;}if(confirm("Delete all candidates and all reports linked to them from this browser?")){items=[];rumours=[];saveCandidates();saveRumours();render();toast("Candidates and linked reports cleared.");}});
-el("rumourForm").addEventListener("submit",function(e){
- e.preventDefault();
- var candidateId=el("rumourCandidate").value,source=el("rumourSource").value.trim(),headline=el("rumourHeadline").value.trim(),url=el("rumourUrl").value.trim(),date=el("rumourDate").value;
- if(!candidateId||!getCandidate(candidateId)){toast("Add and select a transfer candidate first.");return;}
- if(!source||!headline||!url||!date){toast("Please complete all required report details.");return;}
- var canonical=normalizeUrl(url);
- if(rumours.some(function(r){return normalizeUrl(r.url)===canonical;})){toast("This original report link is already recorded. Add copies to its existing entry.");return;}
- var copies=Math.max(0,Math.min(500,Math.floor(Number(el("rumourCopies").value)||0)));
- rumours.unshift({id:makeId("rumour"),candidateId:candidateId,source:source,headline:headline,journalist:el("rumourJournalist").value.trim(),url:url,date:date,copies:copies,verdict:"pending",addedAt:new Date().toISOString()});
- saveRumours();render();e.currentTarget.reset();el("rumourCopies").value="0";toast("Original report saved. Copies do not add extra evidence.");
-});
-el("feasCandidate").addEventListener("change",loadFeasibility);
-el("saveFeasibility").addEventListener("click",function(){
- var x=getCandidate(el("feasCandidate").value);if(!x){toast("Choose a transfer candidate first.");return;}
- var source=el("feasSource").value.trim();
- if(source&&!/^https?:\/\//i.test(source)){toast("Use a full http or https link for the evidence.");return;}
- var factors={};factorIds.forEach(function(id){factors[id]=el(id).value;});
- x.feasibility={factors:factors,source:source,notes:el("feasNotes").value.trim(),updatedAt:new Date().toISOString()};
- saveCandidates();render();toast("Feasibility assessment saved.");
-});
-el("resetFeasibility").addEventListener("click",function(){
- factorIds.forEach(function(id){el(id).value="unknown";});el("feasSource").value="";el("feasNotes").value="";toast("Fields reset. Save to replace the saved assessment.");
-});
-items.forEach(function(x,i){if(!x.id)x.id=String(x.addedAt||("legacy-candidate-"+i));});
-saveCandidates();
-render();
+function newsHtml(news){
+ if(!news||!news.length)return '<div class="empty">No matching transfer-news items were found in the current RSS search. This does not prove that no transfer interest exists.</div>';
+ return news.slice(0,12).map(function(a){
+  var count=Number(a.reportsInStory)||1;
+  return '<div class="article"><div class="article-title">'+escapeHtml(a.title)+'</div><div class="article-meta">'+escapeHtml(a.publisher||"Publisher unknown")+(a.publishedAt?" · "+new Date(a.publishedAt).toLocaleDateString("en-GB"):"")+'</div><div class="article-note">'+count+' similar report'+(count===1?"":"s")+" in this story group"+(a.clusterConfidence!==undefined&&a.clusterConfidence<1?" · possible duplicate match":"")+'</div><div style="margin-top:5px"><a class="news-link" href="'+escapeHtml(a.url)+'" target="_blank" rel="noopener noreferrer">Open report ↗</a></div></div>';
+ }).join("");
+}
+function transferRows(transfers){
+ var flat=[];(transfers||[]).forEach(function(item){(item.transfers||[]).forEach(function(t){flat.push({date:t.date||"",type:t.type||"",from:t.teams&&t.teams.out?t.teams.out.name:"Unknown",to:t.teams&&t.teams.in?t.teams.in.name:"Unknown"});});});
+ flat.sort(function(a,b){return String(b.date).localeCompare(String(a.date));});
+ if(!flat.length)return '<div class="empty">No transfer history was returned for this player.</div>';
+ return flat.slice(0,12).map(function(t){return '<div class="data-row"><strong>'+escapeHtml(t.from)+' → '+escapeHtml(t.to)+'</strong><small>'+escapeHtml(t.date)+' · '+escapeHtml(t.type)+'</small></div>';}).join("");
+}
+function squadRows(squad){
+ var players=[];(squad||[]).forEach(function(x){(x.players||[]).forEach(function(p){players.push(p);});});
+ if(!players.length)return '<div class="empty">No current squad information was returned.</div>';
+ return players.slice(0,30).map(function(p){return '<div class="data-row"><strong>'+escapeHtml(p.name)+'</strong><small>'+escapeHtml(p.position||"Position unknown")+(p.age?" · "+p.age+" years":"")+'</small></div>';}).join("");
+}
+function clubTransfers(transfers){
+ var flat=[];(transfers||[]).forEach(function(item){(item.transfers||[]).forEach(function(t){flat.push({date:t.date||"",type:t.type||"",player:item.player&&item.player.name?item.player.name:"Unknown player",from:t.teams&&t.teams.out?t.teams.out.name:"Unknown",to:t.teams&&t.teams.in?t.teams.in.name:"Unknown"});});});
+ flat.sort(function(a,b){return String(b.date).localeCompare(String(a.date));});
+ if(!flat.length)return '<div class="empty">No transfer-history records were returned for this club.</div>';
+ return flat.slice(0,12).map(function(t){return '<div class="data-row"><strong>'+escapeHtml(t.player)+': '+escapeHtml(t.from)+' → '+escapeHtml(t.to)+'</strong><small>'+escapeHtml(t.date)+' · '+escapeHtml(t.type)+'</small></div>';}).join("");
+}
+async function openDetails(id){
+ el("detailsPanel").hidden=false;el("detailsPanel").innerHTML='<div class="panel"><div class="empty">Loading profile and transfer reports…</div></div>';el("detailsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+ try{
+  var data=await getJson(searchType==="player"?"/api/player?id="+id:"/api/club?id="+id);
+  if(searchType==="player"){
+   var p=data.player||{};var stats=data.statistics||[];var clubs=stats.map(function(s){return s.team&&s.team.name?s.team.name:"";}).filter(Boolean);var current=clubs[0]||"Current club not confirmed";
+   var statline=stats.slice(0,3).map(function(s){return '<div class="data-row"><strong>'+escapeHtml(s.league&&s.league.name||"Competition")+'</strong><small>'+escapeHtml(s.games&&s.games.appearences||0)+' appearances · '+escapeHtml(s.games&&s.games.minutes||0)+' minutes · '+escapeHtml(s.team&&s.team.name||"")+'</small></div>';}).join("")||'<div class="empty">No current-season statistics returned.</div>';
+   el("detailsPanel").innerHTML='<section class="panel"><div class="profile-head"><div><div class="eyebrow">Player profile</div><div class="profile-title">'+escapeHtml(p.name||"Player")+'</div><div class="profile-meta">'+escapeHtml(current)+' · '+escapeHtml(p.age||"Age unknown")+' years · '+escapeHtml(p.nationality||"Nationality unknown")+'<br>'+escapeHtml(p.position||"Position unknown")+'</div></div><div class="prediction"><strong>Transfer probability</strong><div>Not calculated yet. The prediction model must be calibrated against historical windows first.</div></div></div></section><div class="detail-grid"><section class="panel"><h2>Completed transfer history</h2><div class="sub">Historical moves returned by the football data provider</div><div class="data-list">'+transferRows(data.transfers)+'</div></section><section class="panel"><h2>Season information</h2><div class="sub">Available player statistics</div><div class="data-list">'+statline+'</div></section><section class="panel" style="grid-column:1/-1"><h2>Related transfer reports</h2><div class="sub">News search results — reports are not confirmed transfers</div><div class="data-list">'+newsHtml(data.news)+'</div></section></div>';
+  }else{
+   var t=data.team||{};var v=data.venue||{};var squad=(data.squad||[]).reduce(function(n,x){return n+(x.players||[]).length;},0);
+   el("detailsPanel").innerHTML='<section class="panel"><div class="profile-head"><div><div class="eyebrow">Club profile</div><div class="profile-title">'+escapeHtml(t.name||"Club")+'</div><div class="profile-meta">'+escapeHtml(t.country||"Country unknown")+' · '+escapeHtml(t.founded||"Founded unknown")+'<br>'+escapeHtml(v.name||"Stadium unknown")+'</div></div><div class="prediction"><strong>Transfer outlook</strong><div>Incoming and outgoing probabilities are not calculated yet. Rumours and squad data are being connected.</div></div></div></section><div class="detail-grid"><section class="panel"><h2>Current squad</h2><div class="sub">'+squad+' players returned by the provider</div><div class="data-list">'+squadRows(data.squad)+'</div></section><section class="panel"><h2>Completed transfer history</h2><div class="sub">Recorded moves involving this club</div><div class="data-list">'+clubTransfers(data.transfers)+'</div></section><section class="panel" style="grid-column:1/-1"><h2>Related transfer reports</h2><div class="sub">News search results — not every mention is a transfer link</div><div class="data-list">'+newsHtml(data.news)+'</div></section></div>';
+  }
+ }catch(err){el("detailsPanel").innerHTML='<div class="panel"><div class="empty"><strong>Could not load this profile</strong><br>'+escapeHtml(err.message)+'</div></div>';}
+}
 })();
 </script>
-</body>
-</html>
+</body></html>
