@@ -19,7 +19,7 @@ nav{display:flex;gap:4px;padding:4px;background:#edf0f2;border-radius:12px}nav b
 .baseline{margin-top:15px;padding:15px;border:1px solid #dfece2;background:var(--greenbg);border-radius:13px}.basehead{display:flex;justify-content:space-between;align-items:center;color:#345b48;font-size:11px;font-weight:750}.baseval{font-size:22px;color:var(--green);font-weight:800}.basecopy{color:#64816f;font-size:10px;line-height:1.55;margin-top:5px}
 .empty{border:1px dashed #d9e0e7;border-radius:13px;padding:29px 18px;text-align:center;background:#fbfcfd}.emptyicon{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;margin:0 auto 12px;font-size:18px;color:#647183}.emptytitle{font-size:12px;font-weight:750}.emptytext{max-width:340px;margin:6px auto 15px;color:var(--muted);font-size:11px;line-height:1.6}
 .candidate{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px}.cname{font-size:12px;font-weight:750}.route{font-size:10px;color:var(--muted);margin-top:4px}.cright{text-align:right;flex:0 0 auto}.prob{font-size:17px;font-weight:800}.status{display:inline-block;margin-top:3px;border-radius:99px;background:#f8f3e8;color:var(--amber);padding:4px 7px;font-size:9px;font-weight:750}.remove{display:block;margin:7px 0 0 auto;border:0;background:transparent;color:#8a929c;font-size:10px;text-decoration:underline;cursor:pointer}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:10px;font-weight:750;color:#536071;margin-bottom:6px}input{width:100%;border:1px solid #dfe5eb;background:white;border-radius:9px;padding:11px 12px;font-size:12px;outline:none}input:focus{border-color:#8aab98;box-shadow:0 0 0 3px #28664d17}.actions{display:flex;gap:8px;margin-top:15px}.notice{font-size:10px;line-height:1.6;color:#76643b;background:#fbf8ef;border:1px solid #eadfbe;border-radius:12px;padding:12px 14px;margin-bottom:15px}.small{font-size:10px;color:#98a2ad;line-height:1.55;margin-top:13px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}select{width:100%;border:1px solid #dfe5eb;background:white;border-radius:9px;padding:11px 12px;font-size:12px;outline:none;color:var(--ink)}select:focus{border-color:#8aab98;box-shadow:0 0 0 3px #28664d17}.rumour-card{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px}.rumour-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.rumour-headline{font-size:12px;font-weight:750;line-height:1.45}.rumour-meta{font-size:10px;color:var(--muted);line-height:1.55;margin-top:5px}.rumour-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}.rumour-actions a{font-size:10px;color:var(--green);text-decoration:none;font-weight:700}.rumour-actions select{width:auto;min-width:125px;padding:7px 9px;font-size:10px}.copytag{font-size:9px;color:#667282;background:var(--soft);border-radius:99px;padding:5px 8px;white-space:nowrap}.source-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.source-row:last-child{border:0}.source-name{font-size:11px;font-weight:750}.source-detail{font-size:9px;color:var(--muted);margin-top:4px}.source-value{text-align:right;font-size:15px;font-weight:800}.source-value small{display:block;font-size:9px;color:var(--muted);font-weight:500;margin-top:3px}label{display:block;font-size:10px;font-weight:750;color:#536071;margin-bottom:6px}input{width:100%;border:1px solid #dfe5eb;background:white;border-radius:9px;padding:11px 12px;font-size:12px;outline:none}input:focus{border-color:#8aab98;box-shadow:0 0 0 3px #28664d17}.actions{display:flex;gap:8px;margin-top:15px}.notice{font-size:10px;line-height:1.6;color:#76643b;background:#fbf8ef;border:1px solid #eadfbe;border-radius:12px;padding:12px 14px;margin-bottom:15px}.small{font-size:10px;color:#98a2ad;line-height:1.55;margin-top:13px}
 footer{display:flex;justify-content:space-between;gap:15px;margin-top:27px;color:#9aa4af;font-size:10px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 15px;font-size:11px;display:none}
 @media(max-width:740px){.wrap{padding:18px 15px 38px}header{align-items:flex-start;flex-direction:column;margin-bottom:34px}nav{width:100%}nav button{flex:1}.hero{align-items:flex-start;flex-direction:column}.metrics{gap:8px}.metric{padding:14px 12px}.value{font-size:24px}.columns{grid-template-columns:1fr}.panel{padding:17px}.formgrid{grid-template-columns:1fr}footer{flex-direction:column}}
 @media(max-width:390px){.metrics{grid-template-columns:1fr}}
@@ -32,6 +32,7 @@ footer{display:flex;justify-content:space-between;gap:15px;margin-top:27px;color
   <nav aria-label="Main navigation">
     <button class="active" data-view="overview">Overview</button>
     <button data-view="candidates">Candidates</button>
+    <button data-view="rumours">Rumours</button>
     <button data-view="methodology">Methodology</button>
   </nav>
 </header>
@@ -67,6 +68,37 @@ footer{display:flex;justify-content:space-between;gap:15px;margin-top:27px;color
   </section>
   <section class="panel" style="max-width:850px"><div class="panelhead"><div><h2>Saved candidates</h2><div class="sub">Every candidate starts at 2%.</div></div><button class="btn secondary" id="clearAll">Clear all</button></div><div id="candidateList"></div></section>
 </section>
+
+<section id="rumours" class="view">
+  <div class="hero"><div><div class="eyebrow">Evidence tracking</div><h1>Rumour register</h1><p class="lead">Record the first report of a transfer story. Articles repeating that same story are tracked as copies, not as extra evidence.</p></div><div class="pill">One original story = one evidence item</div></div>
+  <div class="metrics">
+    <div class="metric"><div class="label">Original stories</div><div class="value" id="originalCount">0</div><div class="note">Unique reports recorded</div></div>
+    <div class="metric"><div class="label">Copied articles</div><div class="value" id="copyCount">0</div><div class="note">Extra coverage, not extra evidence</div></div>
+    <div class="metric"><div class="label">Sources tracked</div><div class="value" id="sourceCount">0</div><div class="note">Original publishers</div></div>
+  </div>
+  <section class="panel" style="max-width:900px;margin-bottom:14px">
+    <div class="panelhead"><div><h2>Add an original report</h2><div class="sub">Enter the earliest report you can identify, not every article repeating it.</div></div></div>
+    <div class="notice"><strong>Example:</strong> if Marca publishes a story and 14 other outlets repeat it, add one original report and enter 14 as the number of copies. That remains one rumour signal.</div>
+    <form id="rumourForm">
+      <div class="formgrid">
+        <div><label for="rumourCandidate">Transfer candidate *</label><select id="rumourCandidate" required><option value="">Add a candidate first</option></select></div>
+        <div><label for="rumourSource">Original publisher / source *</label><input id="rumourSource" maxlength="80" placeholder="e.g. Marca" required></div>
+        <div><label for="rumourHeadline">Original report headline *</label><input id="rumourHeadline" maxlength="180" placeholder="Short description of the report" required></div>
+        <div><label for="rumourJournalist">Journalist (optional)</label><input id="rumourJournalist" maxlength="80" placeholder="Reporter name"></div>
+        <div><label for="rumourUrl">Link to the original report *</label><input id="rumourUrl" type="url" maxlength="500" placeholder="https://..." required></div>
+        <div><label for="rumourDate">Publication date *</label><input id="rumourDate" type="date" required></div>
+        <div><label for="rumourCopies">Other outlets repeating the same story</label><input id="rumourCopies" type="number" min="0" max="500" step="1" value="0"></div>
+      </div>
+      <div class="actions"><button class="btn" id="saveRumour" type="submit">Save original report</button><button class="btn secondary" type="reset">Clear form</button></div>
+    </form>
+    <div class="small">Reports are stored in this browser on this device. Exact duplicate links are blocked. For rewritten or syndicated copies with different links, group them under the same original report using the copies field.</div>
+  </section>
+  <div class="columns">
+    <section class="panel"><div class="panelhead"><div><h2>Recorded original reports</h2><div class="sub">Only original stories count as separate evidence.</div></div></div><div id="rumourList"></div></section>
+    <section class="panel"><h2>Source track record</h2><div class="sub">Based on resolved original reports only.</div><div id="sourceStats" style="margin-top:14px"></div><div class="small">Observed accuracy = reports marked correct ÷ reports marked correct or incorrect. Pending reports are excluded. Small samples are not reliable proof of a source's true accuracy.</div></section>
+  </div>
+</section>
+
 <section id="methodology" class="view">
   <div class="hero"><div><div class="eyebrow">How it works</div><h1>Methodology</h1><p class="lead">The model should judge whether a transfer is likely to happen, not simply how often it is mentioned.</p></div></div>
   <section class="panel" style="max-width:850px"><div class="method-list">
@@ -82,23 +114,81 @@ footer{display:flex;justify-content:space-between;gap:15px;margin-top:27px;color
 <script>
 (function(){
 "use strict";
-var key="coming-football-transfers-candidates-v1",items=[];
-try{items=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(items))items=[];}catch(e){items=[];}
+var candidateKey="coming-football-transfers-candidates-v1";
+var rumourKey="coming-football-transfers-rumours-v1";
+var items=[],rumours=[];
+try{items=JSON.parse(localStorage.getItem(candidateKey)||"[]");if(!Array.isArray(items))items=[];}catch(e){items=[];}
+try{rumours=JSON.parse(localStorage.getItem(rumourKey)||"[]");if(!Array.isArray(rumours))rumours=[];}catch(e){rumours=[];}
 function el(id){return document.getElementById(id);}
+function makeId(prefix){return prefix+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);}
 function escapeHtml(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function save(){try{localStorage.setItem(key,JSON.stringify(items));}catch(e){toast("Could not save in this browser.");}}
-function toast(msg){var t=el("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(function(){t.style.display="none";},2300);}
+function saveCandidates(){try{localStorage.setItem(candidateKey,JSON.stringify(items));}catch(e){toast("Could not save candidates in this browser.");}}
+function saveRumours(){try{localStorage.setItem(rumourKey,JSON.stringify(rumours));}catch(e){toast("Could not save reports in this browser.");}}
+function toast(msg){var t=el("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(function(){t.style.display="none";},2500);}
 function switchView(id){document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id===id);});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===id);});window.scrollTo({top:0,behavior:"smooth"});}
+function getCandidate(id){return items.find(function(x){return x.id===id;});}
 function listHtml(){
  if(!items.length)return '<div class="empty"><div class="emptyicon">＋</div><div class="emptytitle">No transfer candidates yet</div><div class="emptytext">Add a player and a possible destination to start building your dataset.</div><button class="btn secondary" data-goto="candidates">Add first candidate</button></div>';
- return items.map(function(x,i){var dest=x.destination?escapeHtml(x.destination):"Destination not set";var pos=x.position?" · "+escapeHtml(x.position):"";return '<div class="candidate"><div><div class="cname">'+escapeHtml(x.player)+'</div><div class="route">'+escapeHtml(x.club)+' → '+dest+pos+'</div></div><div class="cright"><div class="prob">2%</div><span class="status">Starting point</span><button class="remove" data-remove="'+i+'">Remove</button></div></div>';}).join("");
+ return items.map(function(x){var dest=x.destination?escapeHtml(x.destination):"Destination not set";var pos=x.position?" · "+escapeHtml(x.position):"";var related=rumours.filter(function(r){return r.candidateId===x.id;}).length;return '<div class="candidate"><div><div class="cname">'+escapeHtml(x.player)+'</div><div class="route">'+escapeHtml(x.club)+' → '+dest+pos+(related?' · '+related+' original report'+(related===1?'':'s'):'')+'</div></div><div class="cright"><div class="prob">2%</div><span class="status">Starting point</span><button class="remove" data-remove-candidate="'+escapeHtml(x.id)+'">Remove</button></div></div>';}).join("");
 }
-function render(){el("targetCount").textContent=String(items.length);el("overviewList").innerHTML=listHtml();el("candidateList").innerHTML=listHtml();}
+function renderSourceStats(){
+ var stats={};
+ rumours.forEach(function(r){var name=(r.source||"Unknown source").trim();var key=name.toLowerCase();if(!stats[key])stats[key]={name:name,total:0,correct:0,incorrect:0};var s=stats[key];if(r.verdict==="correct")s.correct++;if(r.verdict==="incorrect")s.incorrect++;});
+ var list=Object.keys(stats).map(function(k){var s=stats[k];s.resolved=s.correct+s.incorrect;s.accuracy=s.resolved?(s.correct/s.resolved*100):null;return s;}).sort(function(a,b){return (b.resolved-a.resolved)||a.name.localeCompare(b.name);});
+ if(!list.length){el("sourceStats").innerHTML='<div class="empty"><div class="emptytext">No sources have been recorded yet.</div></div>';return;}
+ el("sourceStats").innerHTML=list.map(function(s){var score=s.accuracy===null?"—":Math.round(s.accuracy)+"%";var desc=s.resolved?s.correct+" correct · "+s.incorrect+" incorrect · "+s.resolved+" decided":"No resolved reports yet";var caution=s.resolved&&s.resolved<20?"Limited sample":(s.resolved>=20?"Based on "+s.resolved+" reports":"Pending reports only");return '<div class="source-row"><div><div class="source-name">'+escapeHtml(s.name)+'</div><div class="source-detail">'+desc+'<br>'+caution+'</div></div><div class="source-value">'+score+'<small>observed accuracy</small></div></div>';}).join("");
+}
+function renderRumourSelect(){
+ var select=el("rumourCandidate");var current=select.value;
+ if(!items.length){select.innerHTML='<option value="">Add a candidate first</option>';select.disabled=true;el("saveRumour").disabled=true;el("saveRumour").style.opacity=".45";return;}
+ select.disabled=false;el("saveRumour").disabled=false;el("saveRumour").style.opacity="1";
+ select.innerHTML='<option value="">Choose a transfer candidate</option>'+items.map(function(x){return '<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.player+' — '+x.club+' → '+(x.destination||'destination not set'))+'</option>';}).join("");
+ if(items.some(function(x){return x.id===current;}))select.value=current;
+}
+function renderRumours(){
+ el("originalCount").textContent=String(rumours.length);
+ el("copyCount").textContent=String(rumours.reduce(function(total,r){return total+(Number(r.copies)||0);},0));
+ var sources={};rumours.forEach(function(r){sources[(r.source||"").trim().toLowerCase()]=true;});
+ el("sourceCount").textContent=String(Object.keys(sources).length);
+ if(!rumours.length){el("rumourList").innerHTML='<div class="empty"><div class="emptyicon">◎</div><div class="emptytitle">No original reports yet</div><div class="emptytext">Once you add the first report, it will appear here with its source and copy count.</div></div>';}
+ else{
+  el("rumourList").innerHTML=rumours.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");}).map(function(r){
+   var candidate=getCandidate(r.candidateId);var linked=candidate?candidate.player+" — "+candidate.club+" → "+(candidate.destination||"destination not set"):"Candidate removed";
+   var date=r.date?new Date(r.date+"T12:00:00").toLocaleDateString("en-GB"):"Date unknown";
+   var repeats=Number(r.copies)||0;
+   var options='<option value="pending"'+(r.verdict==="pending"?' selected':'')+'>Pending</option><option value="correct"'+(r.verdict==="correct"?' selected':'')+'>Correct</option><option value="incorrect"'+(r.verdict==="incorrect"?' selected':'')+'>Incorrect</option>';
+   return '<div class="rumour-card"><div class="rumour-top"><div><div class="rumour-headline">'+escapeHtml(r.headline)+'</div><div class="rumour-meta">'+escapeHtml(linked)+'<br>Original source: <strong>'+escapeHtml(r.source)+'</strong>'+(r.journalist?' · '+escapeHtml(r.journalist):'')+' · '+escapeHtml(date)+'</div></div><span class="copytag">'+(repeats+1)+' article'+(repeats===0?'':'s')+' total</span></div><div class="rumour-actions"><a href="'+escapeHtml(r.url)+'" target="_blank" rel="noopener noreferrer">Open original report ↗</a><label style="display:flex;align-items:center;gap:7px;margin:0">Outcome <select data-verdict="'+escapeHtml(r.id)+'">'+options+'</select></label></div></div>';
+  }).join("");
+ }
+ renderSourceStats();
+}
+function render(){el("targetCount").textContent=String(items.length);el("overviewList").innerHTML=listHtml();el("candidateList").innerHTML=listHtml();renderRumourSelect();renderRumours();}
+function normalizeUrl(value){try{var u=new URL(value);u.hash="";Array.from(u.searchParams.keys()).forEach(function(k){if(/^utm_/i.test(k)||/^(fbclid|gclid|mc_cid|mc_eid)$/i.test(k))u.searchParams.delete(k);});u.hostname=u.hostname.toLowerCase();u.pathname=u.pathname.replace(/\/+$/,"");return u.toString();}catch(e){return value.trim();}}
 document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){switchView(b.getAttribute("data-view"));});});
-document.addEventListener("click",function(e){var r=e.target.closest("[data-remove]");if(r){var i=Number(r.getAttribute("data-remove"));if(Number.isInteger(i)&&i>=0&&i<items.length){items.splice(i,1);save();render();toast("Candidate removed.");}}var g=e.target.closest("[data-goto]");if(g)switchView(g.getAttribute("data-goto"));});
+document.addEventListener("click",function(e){
+ var r=e.target.closest("[data-remove-candidate]");
+ if(r){var id=r.getAttribute("data-remove-candidate");if(rumours.some(function(x){return x.candidateId===id;})){toast("Remove this candidate's reports before removing the candidate.");return;}items=items.filter(function(x){return x.id!==id;});saveCandidates();render();toast("Candidate removed.");}
+ var g=e.target.closest("[data-goto]");if(g)switchView(g.getAttribute("data-goto"));
+});
+document.addEventListener("change",function(e){
+ var s=e.target.closest("[data-verdict]");if(s){var report=rumours.find(function(x){return x.id===s.getAttribute("data-verdict");});if(report){report.verdict=s.value;saveRumours();renderRumours();toast("Report outcome updated.");}}
+});
 el("addTarget").addEventListener("click",function(){switchView("candidates");});
-el("candidateForm").addEventListener("submit",function(e){e.preventDefault();var player=el("player").value.trim(),club=el("club").value.trim();if(!player||!club)return;items.unshift({player:player,club:club,destination:el("destination").value.trim(),position:el("position").value.trim(),startingProbability:2,addedAt:new Date().toISOString()});save();render();e.currentTarget.reset();toast("Candidate saved with a 2% starting point.");});
-el("clearAll").addEventListener("click",function(){if(!items.length){toast("There are no candidates to clear.");return;}if(confirm("Delete all saved candidates from this browser?")){items=[];save();render();toast("All candidates cleared.");}});
+el("candidateForm").addEventListener("submit",function(e){e.preventDefault();var player=el("player").value.trim(),club=el("club").value.trim();if(!player||!club)return;items.unshift({id:makeId("candidate"),player:player,club:club,destination:el("destination").value.trim(),position:el("position").value.trim(),startingProbability:2,addedAt:new Date().toISOString()});saveCandidates();render();e.currentTarget.reset();toast("Candidate saved with a 2% starting point.");});
+el("clearAll").addEventListener("click",function(){if(!items.length){toast("There are no candidates to clear.");return;}if(confirm("Delete all candidates and all reports linked to them from this browser?")){items=[];rumours=[];saveCandidates();saveRumours();render();toast("Candidates and linked reports cleared.");}});
+el("rumourForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var candidateId=el("rumourCandidate").value,source=el("rumourSource").value.trim(),headline=el("rumourHeadline").value.trim(),url=el("rumourUrl").value.trim(),date=el("rumourDate").value;
+ if(!candidateId||!getCandidate(candidateId)){toast("Add and select a transfer candidate first.");return;}
+ if(!source||!headline||!url||!date){toast("Please complete all required report details.");return;}
+ var canonical=normalizeUrl(url);
+ if(rumours.some(function(r){return normalizeUrl(r.url)===canonical;})){toast("This original report link is already recorded. Add copies to its existing entry.");return;}
+ var copies=Math.max(0,Math.min(500,Math.floor(Number(el("rumourCopies").value)||0)));
+ rumours.unshift({id:makeId("rumour"),candidateId:candidateId,source:source,headline:headline,journalist:el("rumourJournalist").value.trim(),url:url,date:date,copies:copies,verdict:"pending",addedAt:new Date().toISOString()});
+ saveRumours();render();e.currentTarget.reset();el("rumourCopies").value="0";toast("Original report saved. Copies do not add extra evidence.");
+});
+items.forEach(function(x,i){if(!x.id)x.id=String(x.addedAt||("legacy-candidate-"+i));});
+saveCandidates();
 render();
 })();
 </script>
