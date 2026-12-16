@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Coming football transfers — a data-driven football transfer prediction model.">
+<title>Coming football transfers</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--surface:#fff;--ink:#17202b;--muted:#758191;--line:#e7ebef;--soft:#f0f3f5;--green:#28664d;--greenbg:#edf5ef;--amber:#866b32;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input{font:inherit}.wrap{max-width:1120px;margin:auto;padding:26px 26px 52px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:48px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--ink);color:white;display:grid;place-items:center;font-size:14px;font-weight:800}.brandname{font-size:15px;font-weight:750;letter-spacing:-.03em}.tagline{font-size:11px;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:4px;padding:4px;background:#edf0f2;border-radius:12px}nav button{border:0;background:transparent;color:#667282;padding:9px 14px;border-radius:9px;font-size:12px;font-weight:650;cursor:pointer}nav button.active{background:white;color:var(--ink);box-shadow:0 1px 3px #15202b15}
+.view{display:none}.view.active{display:block}.hero{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:26px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(30px,5vw,43px);line-height:1.08;letter-spacing:-.06em;margin:10px 0}.lead{font-size:14px;line-height:1.65;color:var(--muted);max-width:630px;margin:0}.pill{border:1px solid var(--line);border-radius:99px;background:white;padding:9px 12px;color:#667282;font-size:11px;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:24px 0 15px}.metric,.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 7px 25px #16253808}.metric{padding:18px 20px}.label{font-size:11px;color:var(--muted);font-weight:650}.value{font-size:29px;font-weight:780;letter-spacing:-.055em;margin-top:12px}.note{font-size:10px;color:#98a2ad;margin-top:4px}
+.columns{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(245px,.9fr);gap:14px;align-items:start}.panel{padding:21px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}h2{font-size:15px;letter-spacing:-.025em;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:5px}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--ink);color:white;font-size:11px;font-weight:720;cursor:pointer}.btn:hover{background:#304254}.btn.secondary{background:var(--soft);color:#445161}.btn.secondary:hover{background:#e5e9ed}
+.method-list{display:grid}.method{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.method:last-child{border:0;padding-bottom:0}.num{flex:0 0 24px;width:24px;height:24px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:10px;font-weight:800;color:#596777}.methodtitle{font-size:11px;font-weight:750}.methodcopy{font-size:10px;line-height:1.55;color:var(--muted);margin-top:4px}
+.baseline{margin-top:15px;padding:15px;border:1px solid #dfece2;background:var(--greenbg);border-radius:13px}.basehead{display:flex;justify-content:space-between;align-items:center;color:#345b48;font-size:11px;font-weight:750}.baseval{font-size:22px;color:var(--green);font-weight:800}.basecopy{color:#64816f;font-size:10px;line-height:1.55;margin-top:5px}
+.empty{border:1px dashed #d9e0e7;border-radius:13px;padding:29px 18px;text-align:center;background:#fbfcfd}.emptyicon{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;margin:0 auto 12px;font-size:18px;color:#647183}.emptytitle{font-size:12px;font-weight:750}.emptytext{max-width:340px;margin:6px auto 15px;color:var(--muted);font-size:11px;line-height:1.6}
+.candidate{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px}.cname{font-size:12px;font-weight:750}.route{font-size:10px;color:var(--muted);margin-top:4px}.cright{text-align:right;flex:0 0 auto}.prob{font-size:17px;font-weight:800}.status{display:inline-block;margin-top:3px;border-radius:99px;background:#f8f3e8;color:var(--amber);padding:4px 7px;font-size:9px;font-weight:750}.remove{display:block;margin:7px 0 0 auto;border:0;background:transparent;color:#8a929c;font-size:10px;text-decoration:underline;cursor:pointer}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:10px;font-weight:750;color:#536071;margin-bottom:6px}input{width:100%;border:1px solid #dfe5eb;background:white;border-radius:9px;padding:11px 12px;font-size:12px;outline:none}input:focus{border-color:#8aab98;box-shadow:0 0 0 3px #28664d17}.actions{display:flex;gap:8px;margin-top:15px}.notice{font-size:10px;line-height:1.6;color:#76643b;background:#fbf8ef;border:1px solid #eadfbe;border-radius:12px;padding:12px 14px;margin-bottom:15px}.small{font-size:10px;color:#98a2ad;line-height:1.55;margin-top:13px}
+footer{display:flex;justify-content:space-between;gap:15px;margin-top:27px;color:#9aa4af;font-size:10px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 15px;font-size:11px;display:none}
+@media(max-width:740px){.wrap{padding:18px 15px 38px}header{align-items:flex-start;flex-direction:column;margin-bottom:34px}nav{width:100%}nav button{flex:1}.hero{align-items:flex-start;flex-direction:column}.metrics{gap:8px}.metric{padding:14px 12px}.value{font-size:24px}.columns{grid-template-columns:1fr}.panel{padding:17px}.formgrid{grid-template-columns:1fr}footer{flex-direction:column}}
+@media(max-width:390px){.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">CT</div><div><div class="brandname">Coming football transfers</div><div class="tagline">An evidence-led transfer model</div></div></div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-view="overview">Overview</button>
+    <button data-view="candidates">Candidates</button>
+    <button data-view="methodology">Methodology</button>
+  </nav>
+</header>
+<main>
+<section id="overview" class="view active">
+  <div class="hero"><div><div class="eyebrow">Transfer intelligence</div><h1>January 2027 window</h1><p class="lead">A data-first approach to predicting which transfers could actually happen. Evidence matters more than the number of articles repeating a rumour.</p></div><div class="pill">Model setup in progress</div></div>
+  <div class="metrics">
+    <div class="metric"><div class="label">Player targets</div><div class="value" id="targetCount">0</div><div class="note">Added to your shortlist</div></div>
+    <div class="metric"><div class="label">Starting probability</div><div class="value">2%</div><div class="note">Historical baseline assumption</div></div>
+    <div class="metric"><div class="label">Planned simulations</div><div class="value">10,000</div><div class="note">Simulation engine to be built</div></div>
+  </div>
+  <div class="columns">
+    <section class="panel"><div class="panelhead"><div><h2>Transfer shortlist</h2><div class="sub">Your player–club combinations</div></div><button class="btn" id="addTarget">+ Add target</button></div><div id="overviewList"></div></section>
+    <aside class="panel"><h2>Model framework</h2><div class="sub">The four layers in your idea</div><div class="method-list">
+      <div class="method"><div class="num">01</div><div><div class="methodtitle">Historical baseline</div><div class="methodcopy">Comparable player profiles start at 2%.</div></div></div>
+      <div class="method"><div class="num">02</div><div><div class="methodtitle">Rumour quality</div><div class="methodcopy">Trace reports to the first source and check its past accuracy.</div></div></div>
+      <div class="method"><div class="num">03</div><div><div class="methodtitle">Deal feasibility</div><div class="methodcopy">Assess whether the deal makes sporting and financial sense.</div></div></div>
+      <div class="method"><div class="num">04</div><div><div class="methodtitle">10,000 simulations</div><div class="methodcopy">Simulate the whole window, including deals that affect one another.</div></div></div>
+    </div><div class="baseline"><div class="basehead"><span>Historical starting point</span><span class="baseval">2%</span></div><div class="basecopy">This is the initial assumption, not a finished prediction. Evidence will adjust it later.</div></div></aside>
+  </div>
+</section>
+<section id="candidates" class="view">
+  <div class="hero"><div><div class="eyebrow">Your dataset</div><h1>Transfer candidates</h1><p class="lead">Add a player and a possible destination. Each new combination receives the 2% historical starting point.</p></div><div class="pill">Manual data entry</div></div>
+  <section class="panel" style="max-width:850px;margin-bottom:14px"><div class="panelhead"><div><h2>Add a transfer candidate</h2><div class="sub">The first working feature of your app</div></div></div>
+    <div class="notice"><strong>Important:</strong> 2% is only the starting assumption. This version does not yet verify rumours, calculate feasibility or run simulations.</div>
+    <form id="candidateForm"><div class="formgrid">
+      <div><label for="player">Player name *</label><input id="player" name="player" placeholder="e.g. Player name" maxlength="70" required></div>
+      <div><label for="club">Current club *</label><input id="club" name="club" placeholder="e.g. Current club" maxlength="70" required></div>
+      <div><label for="destination">Potential destination</label><input id="destination" name="destination" placeholder="e.g. Interested club" maxlength="70"></div>
+      <div><label for="position">Position (optional)</label><input id="position" name="position" placeholder="e.g. Centre-back" maxlength="40"></div>
+    </div><div class="actions"><button class="btn" type="submit">Save candidate</button><button class="btn secondary" type="reset">Clear form</button></div></form>
+    <div class="small">For now, your shortlist is saved in this browser on this device. It will not automatically sync between your computer and iPhone yet.</div>
+  </section>
+  <section class="panel" style="max-width:850px"><div class="panelhead"><div><h2>Saved candidates</h2><div class="sub">Every candidate starts at 2%.</div></div><button class="btn secondary" id="clearAll">Clear all</button></div><div id="candidateList"></div></section>
+</section>
+<section id="methodology" class="view">
+  <div class="hero"><div><div class="eyebrow">How it works</div><h1>Methodology</h1><p class="lead">The model should judge whether a transfer is likely to happen, not simply how often it is mentioned.</p></div></div>
+  <section class="panel" style="max-width:850px"><div class="method-list">
+    <div class="method"><div class="num">01</div><div><div class="methodtitle">Historical baseline — 2%</div><div class="methodcopy">Comparable players rarely move in January, so each eligible player–club combination starts with this baseline. We will later define comparable profiles using historical transfer data.</div></div></div>
+    <div class="method"><div class="num">02</div><div><div class="methodtitle">Original rumour and source reliability</div><div class="methodcopy">Reports copying the same original story count as one information event. Sources will be scored on their historical reporting accuracy, not their popularity.</div></div></div>
+    <div class="method"><div class="num">03</div><div><div class="methodtitle">Deal feasibility</div><div class="methodcopy">Assess contract situation, squad need, player role, likely fee and wage affordability. Missing information must remain unknown rather than being treated as fact.</div></div></div>
+    <div class="method"><div class="num">04</div><div><div class="methodtitle">10,000 transfer-window simulations</div><div class="methodcopy">The simulation must account for dependencies: one signing can remove a club’s need for another player, while a departure can create a new need. We will test it against previous windows.</div></div></div>
+  </div></section>
+</section>
+</main>
+<footer><span>Coming football transfers · Prototype 0.1</span><span>Evidence first. Rumours second.</span></footer>
+</div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var key="coming-football-transfers-candidates-v1",items=[];
+try{items=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(items))items=[];}catch(e){items=[];}
+function el(id){return document.getElementById(id);}
+function escapeHtml(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function save(){try{localStorage.setItem(key,JSON.stringify(items));}catch(e){toast("Could not save in this browser.");}}
+function toast(msg){var t=el("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(function(){t.style.display="none";},2300);}
+function switchView(id){document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id===id);});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===id);});window.scrollTo({top:0,behavior:"smooth"});}
+function listHtml(){
+ if(!items.length)return '<div class="empty"><div class="emptyicon">＋</div><div class="emptytitle">No transfer candidates yet</div><div class="emptytext">Add a player and a possible destination to start building your dataset.</div><button class="btn secondary" data-goto="candidates">Add first candidate</button></div>';
+ return items.map(function(x,i){var dest=x.destination?escapeHtml(x.destination):"Destination not set";var pos=x.position?" · "+escapeHtml(x.position):"";return '<div class="candidate"><div><div class="cname">'+escapeHtml(x.player)+'</div><div class="route">'+escapeHtml(x.club)+' → '+dest+pos+'</div></div><div class="cright"><div class="prob">2%</div><span class="status">Starting point</span><button class="remove" data-remove="'+i+'">Remove</button></div></div>';}).join("");
+}
+function render(){el("targetCount").textContent=String(items.length);el("overviewList").innerHTML=listHtml();el("candidateList").innerHTML=listHtml();}
+document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){switchView(b.getAttribute("data-view"));});});
+document.addEventListener("click",function(e){var r=e.target.closest("[data-remove]");if(r){var i=Number(r.getAttribute("data-remove"));if(Number.isInteger(i)&&i>=0&&i<items.length){items.splice(i,1);save();render();toast("Candidate removed.");}}var g=e.target.closest("[data-goto]");if(g)switchView(g.getAttribute("data-goto"));});
+el("addTarget").addEventListener("click",function(){switchView("candidates");});
+el("candidateForm").addEventListener("submit",function(e){e.preventDefault();var player=el("player").value.trim(),club=el("club").value.trim();if(!player||!club)return;items.unshift({player:player,club:club,destination:el("destination").value.trim(),position:el("position").value.trim(),startingProbability:2,addedAt:new Date().toISOString()});save();render();e.currentTarget.reset();toast("Candidate saved with a 2% starting point.");});
+el("clearAll").addEventListener("click",function(){if(!items.length){toast("There are no candidates to clear.");return;}if(confirm("Delete all saved candidates from this browser?")){items=[];save();render();toast("All candidates cleared.");}});
+render();
+})();
+</script>
+</body>
+</html>
